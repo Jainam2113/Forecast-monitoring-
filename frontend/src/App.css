@@ -1,0 +1,374 @@
+/* ── Google Fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* ── CSS Variables ────────────────────────────────────────────────── */
+:root {
+  --bg:        #080e1a;
+  --panel:     #0d1726;
+  --card:      #111f35;
+  --border:    rgba(255,255,255,0.08);
+  --text:      rgba(255,255,255,0.87);
+  --muted:     rgba(255,255,255,0.45);
+  --blue:      #4fc3f7;
+  --green:     #66bb6a;
+  --red:       #ef5350;
+  --orange:    #ffa726;
+  --purple:    #ab47bc;
+  --teal:      #26a69a;
+  --radius:    8px;
+  --font:      'DM Sans', sans-serif;
+  --mono:      'Space Mono', monospace;
+}
+
+/* ── Reset ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App Shell ────────────────────────────────────────────────────── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── Header ───────────────────────────────────────────────────────── */
+.app-header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--blue);
+}
+.header-brand h1 {
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  color: var(--text);
+  font-weight: 700;
+}
+.header-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+/* ── Main ─────────────────────────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  padding: 20px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Controls Panel ───────────────────────────────────────────────── */
+.controls-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+}
+.control-group { display: flex; flex-direction: column; gap: 6px; }
+.control-group label { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+.control-group--btn { justify-content: flex-end; margin-left: auto; }
+
+.date-input {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  width: 180px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.date-input:focus { border-color: var(--blue); }
+
+.horizon-slider {
+  width: 200px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.fetch-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue);
+  color: #080e1a;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 20px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.fetch-btn:hover { opacity: 0.85; }
+.fetch-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Error Banner ─────────────────────────────────────────────────── */
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(239,83,80,0.12);
+  border: 1px solid rgba(239,83,80,0.3);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  color: #ef9a9a;
+  font-size: 0.85rem;
+}
+.error-banner span { flex: 1; }
+.error-banner button {
+  background: none;
+  border: none;
+  color: #ef9a9a;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0 4px;
+}
+
+/* ── Stats Row ────────────────────────────────────────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  border-top: 3px solid transparent;
+}
+.stat-card--blue   { border-top-color: var(--blue);   }
+.stat-card--green  { border-top-color: var(--green);  }
+.stat-card--orange { border-top-color: var(--orange); }
+.stat-card--purple { border-top-color: var(--purple); }
+.stat-card--red    { border-top-color: var(--red);    }
+.stat-card--teal   { border-top-color: var(--teal);   }
+
+.stat-card__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stat-card--blue   .stat-card__header { color: var(--blue);   }
+.stat-card--green  .stat-card__header { color: var(--green);  }
+.stat-card--orange .stat-card__header { color: var(--orange); }
+.stat-card--purple .stat-card__header { color: var(--purple); }
+.stat-card--red    .stat-card__header { color: var(--red);    }
+.stat-card--teal   .stat-card__header { color: var(--teal);   }
+
+.stat-card__value { display: flex; align-items: baseline; gap: 3px; }
+.stat-num  { font-family: var(--mono); font-size: 1.35rem; font-weight: 700; }
+.stat-unit { font-size: 0.75rem; color: var(--muted); }
+
+/* ── Chart Section ────────────────────────────────────────────────── */
+.chart-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chart-header h2 {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.chart-meta { font-size: 0.75rem; color: var(--muted); }
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.leg {
+  display: inline-block;
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.leg--actual   { background: var(--blue); }
+.leg--forecast { background: repeating-linear-gradient(90deg, var(--green) 0 6px, transparent 6px 9px); }
+
+.chart-wrapper {
+  height: 360px;
+  position: relative;
+}
+
+.chart-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+.chart-overlay .sub { font-size: 0.77rem; opacity: 0.7; }
+.empty-icon { opacity: 0.3; }
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.chart-caption {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* ── Custom Tooltip ───────────────────────────────────────────────── */
+.custom-tooltip {
+  background: #0d1d30;
+  border: 1px solid rgba(79,195,247,0.25);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  min-width: 160px;
+}
+.tooltip-time { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; }
+.tooltip-row  { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+.dot          { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot--actual  { background: var(--blue); }
+.dot--forecast{ background: var(--green); }
+.tooltip-error { margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--border); font-family: var(--mono); }
+.tooltip-error.pos { color: #ef9a9a; }
+.tooltip-error.neg { color: #a5d6a7; }
+
+/* ── Data Table ───────────────────────────────────────────────────── */
+.table-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.table-title { font-family: var(--mono); font-size: 0.88rem; margin-bottom: 14px; color: var(--muted); }
+.table-scroll { overflow-x: auto; max-height: 320px; overflow-y: auto; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.data-table th {
+  position: sticky; top: 0;
+  background: var(--card);
+  padding: 8px 12px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.73rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.data-table th:first-child { text-align: left; }
+.data-table td {
+  padding: 7px 12px;
+  text-align: right;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.data-table td:first-child { text-align: left; }
+.even { background: transparent; }
+.odd  { background: rgba(255,255,255,0.02); }
+.mono        { font-family: var(--mono); font-size: 0.75rem; }
+.val-actual  { color: var(--blue); font-family: var(--mono); }
+.val-forecast{ color: var(--green); font-family: var(--mono); }
+.err-pos     { color: #ef9a9a; font-family: var(--mono); }
+.err-neg     { color: #a5d6a7; font-family: var(--mono); }
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+.app-footer {
+  text-align: center;
+  font-size: 0.73rem;
+  color: var(--muted);
+  padding: 14px;
+  border-top: 1px solid var(--border);
+}
+.app-footer a { color: var(--blue); text-decoration: none; }
+.app-footer a:hover { text-decoration: underline; }
+
+/* ── DatePicker overrides ─────────────────────────────────────────── */
+.react-datepicker { background: var(--card) !important; border: 1px solid var(--border) !important; color: var(--text) !important; font-family: var(--mono) !important; font-size: 0.75rem !important; }
+.react-datepicker__header { background: var(--panel) !important; border-bottom: 1px solid var(--border) !important; }
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker__time-name { color: var(--muted) !important; }
+.react-datepicker__day { color: var(--text) !important; }
+.react-datepicker__day:hover { background: rgba(79,195,247,0.15) !important; }
+.react-datepicker__day--selected { background: var(--blue) !important; color: #080e1a !important; }
+.react-datepicker__day--outside-month { opacity: 0.3; }
+.react-datepicker__time-container,
+.react-datepicker__time-list { background: var(--card) !important; }
+.react-datepicker__time-list-item { color: var(--text) !important; }
+.react-datepicker__time-list-item:hover { background: rgba(79,195,247,0.15) !important; }
+.react-datepicker__time-list-item--selected { background: var(--blue) !important; color: #080e1a !important; }
+.react-datepicker__navigation-icon::before { border-color: var(--muted) !important; }
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .app-main { padding: 14px; }
+  .controls-panel { flex-direction: column; }
+  .control-group--btn { margin-left: 0; }
+  .date-input { width: 100%; }
+  .horizon-slider { width: 100%; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .chart-wrapper { height: 280px; }
+}
